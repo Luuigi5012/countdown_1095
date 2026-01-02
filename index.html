@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown with Goals</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: "Inter", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px 50px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      max-width: 450px;
+      width: 90%;
+    }
+
+
+    h1 {
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+
+    input, button {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      margin: 5px 0;
+      width: 100%;
+      font-size: 16px;
+    }
+
+
+    button {
+      cursor: pointer;
+      background: white;
+      color: #111;
+      transition: 0.3s;
+    }
+
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+
+    .time-box {
+      background: rgba(255,255,255,0.15);
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+
+    .number {
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+
+    .label {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-top: 5px;
+      letter-spacing: 1px;
+    }
+
+
+    .goals {
+      margin-top: 30px;
+      text-align: left;
+    }
+
+
+    .goal-item {
+      display: flex;
+      align-items: center;
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+
+    .goal-item input[type="checkbox"] {
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="container">
+    <h1>Countdown with Goals</h1>
+
+
+    <input type="date" id="dateInput">
+    <button onclick="startCountdown()">Start Countdown</button>
+
+
+    <div class="countdown">
+      <div class="time-box">
+        <div class="number" id="days">0</div>
+        <div class="label">DAYS</div>
+      </div>
+      <div class="time-box">
+        <div class="number" id="hours">0</div>
+        <div class="label">HOURS</div>
+      </div>
+      <div class="time-box">
+        <div class="number" id="minutes">0</div>
+        <div class="label">MINUTES</div>
+      </div>
+      <div class="time-box">
+        <div class="number" id="seconds">0</div>
+        <div class="label">SECONDS</div>
+      </div>
+    </div>
+
+
+    <div class="goals">
+      <h3>Goals to Complete</h3>
+      <input type="text" id="goalInput" placeholder="Add a goal">
+      <button onclick="addGoal()">Add Goal</button>
+      <div id="goalList"></div>
+    </div>
+
+
+  </div>
+
+
+  <script>
+    let timer;
+
+
+    function startCountdown() {
+      clearInterval(timer);
+
+
+      const inputDate = document.getElementById("dateInput").value;
+      if (!inputDate) {
+        alert("Pick a date.");
+        return;
+      }
+
+
+      const targetDate = new Date(inputDate + "T00:00:00");
+
+
+      timer = setInterval(() => {
+        const now = new Date();
+        const diff = targetDate - now;
+
+
+        if (diff <= 0) {
+          clearInterval(timer);
+          document.querySelector(".container").innerHTML = "<h1>Time's up! Did you finish your goals?</h1>";
+          return;
+        }
+
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+      }, 1000);
+    }
+
+
+    function addGoal() {
+      const goalInput = document.getElementById("goalInput");
+      const goalText = goalInput.value.trim();
+      if (!goalText) return;
+
+
+      const goalList = document.getElementById("goalList");
+
+
+      const goalItem = document.createElement("div");
+      goalItem.className = "goal-item";
+
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+
+
+      const label = document.createElement("span");
+      label.innerText = goalText;
+
+
+      goalItem.appendChild(checkbox);
+      goalItem.appendChild(label);
+
+
+      goalList.appendChild(goalItem);
+
+
+      goalInput.value = "";
+    }
+  </script>
+
+
+</body>
+</html>
